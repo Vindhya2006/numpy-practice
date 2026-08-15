@@ -1,0 +1,192 @@
+NumPy Indexing
+
+Indexing is used to access specific elements, rows, or columns of a NumPy array.
+
+1. 1-D Indexing
+
+A 1-D array has a single sequence of elements.
+
+import numpy as np
+
+
+arr = np.array([10, 20, 30, 40, 50])
+Access an element
+arr[0]      # 10
+arr[2]      # 30
+arr[-1]     # 50
+
+Remember:
+
+Index:    0    1    2    3    4
+Value:   10   20   30   40   50
+
+Key point: NumPy indexing starts from 0.
+
+Interview shortcut
+arr[index] → accesses one element
+2. 2-D Indexing
+
+A 2-D array contains rows and columns.
+
+arr = np.array([
+    [10, 20, 30],
+    [40, 50, 60],
+    [70, 80, 90]
+])
+
+To access a specific element:
+
+arr[row, column]
+
+Examples:
+
+arr[0, 0]     # 10
+arr[1, 2]     # 60
+arr[2, 1]     # 80
+
+Think:
+
+          Column
+           0   1   2
+         ┌────────────
+Row 0    │ 10  20  30
+Row 1    │ 40  50  60
+Row 2    │ 70  80  90
+
+For example:
+
+arr[1, 2]
+
+means:
+
+row 1, column 2 → 60
+
+Interview shortcut
+arr[row, column] → accesses a specific element
+3. Row Selection
+
+You can select an entire row using:
+
+arr[row_index]
+
+Example:
+
+arr[1]
+
+Output:
+
+[40 50 60]
+
+This selects the second row.
+
+You can also write:
+
+arr[1, :]
+
+Here : means all columns.
+
+arr[1, :]
+
+Output:
+
+[40 50 60]
+Remember
+arr[1, :] → row 1, all columns
+4. Column Selection
+
+To select an entire column:
+
+arr[:, column_index]
+
+Example:
+
+arr[:, 1]
+
+Output:
+
+[20 50 80]
+
+Here:
+
+: → all rows
+1 → column 1
+
+So:
+
+arr[:, 1]
+
+means:
+
+all rows, column 1
+
+Remember
+arr[:, 1] → all rows, column 1
+🏢 ML Connection
+
+This is the part I strongly recommend keeping because you're learning NumPy for ML.
+
+Suppose:
+
+X.shape
+
+gives:
+
+(10000, 20)
+
+Meaning:
+
+10,000 → samples
+20    → features
+Select one feature
+age = X[:, 0]
+
+Means:
+
+Select the age feature from all 10,000 samples.
+
+Select one sample
+sample = X[0, :]
+
+Means:
+
+Select the first sample and all its features.
+
+Select one specific value
+value = X[0, 3]
+
+Means:
+
+Select feature 3 of sample 0.
+
+This is exactly where NumPy indexing becomes useful in ML preprocessing.
+
+🧠 Final Interview Cheat Sheet
+
+Keep this at the bottom of your notebook:
+
+1-D indexing
+arr[i]
+→ specific element
+
+
+2-D indexing
+arr[row, column]
+→ specific element
+
+
+Row selection
+arr[row, :]
+→ entire row
+
+
+Column selection
+arr[:, column]
+→ entire column
+⭐ The three patterns to memorize
+X[row, column]   # specific value
+X[row, :]        # entire row/sample
+X[:, column]     # entire column/feature
+
+And one very important symbol:
+
+: → select all elements along that axis
